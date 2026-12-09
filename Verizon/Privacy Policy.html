@@ -6097,6 +6097,86 @@ if (jQuery('[value="webform_submission_privacy_inquiries_node_265_add_form"]').l
 });
 </script>
 
+
+<script>
+jQuery(document).ready(function() {
+  var pif_brandval = '';
+  var relnshipVal = '';
+  var tellusVal = '';
+  $('[name="brand"]').change(function(event) {
+    pif_brandval = $('[name="brand"]').val();
+    relnshipVal = '';
+    tellusVal = '';
+    console.log('footer brand ==== value is '+pif_brandval);
+    setTimeout(function() {
+      change_privacy_inquiries_option();
+    }, 100);
+  });
+  $('[name="relationship_to_verizon_[radios]"]').change(function(event) {
+    relnshipVal = $('[name="relationship_to_verizon_[radios]"]:checked').val();
+    console.log('footer relationshipradio ==== value is '+relnshipVal);
+    setTimeout(function() {
+      change_privacy_inquiries_option();
+    }, 100);
+  });
+  $('[name="tell_us_more_about_your_inquiry"]').change(function(event) {
+    console.log('tell us more change triggered in footer');
+    tellusVal = $('[name="tell_us_more_about_your_inquiry"]:checked').val();
+    setTimeout(function() {
+      change_privacy_inquiries_option();
+    }, 100);
+  });
+
+
+function change_privacy_inquiries_option() {
+  if (pif_brandval == 'Verizon' && relnshipVal == 'I am a meta muse user.') {
+      $('[id^="edit-download-correction-deletion"]').hide();
+      // Unchecking if any was checked, since this will be hideen now.
+      $('[id^="edit-download-correction-deletion"] input[type=checkbox]').prop('checked', false);
+      $('[id="download_correction_deletion_checkboxes"]').remove();
+      $('[id^="edit-download-correction-deletion"] input[type=checkbox]').each(function(){
+        $(this).parent().removeClass('parent-error');
+      });
+
+      $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+      // Unchecking if any was checked, since this will be hideen now.
+      $('[id^="edit-earlier-submitted-assitance-options"] input[type=checkbox]').prop('checked', false);
+      $('input[name="select_options[other]"]').val('');
+      $('[id^=edit-select-options] div.webform-checkboxes-other-input').hide();
+      $('[id="assistance_with_already_submitted_checkboxes"]').remove();
+      $('[id^="edit-select-options-checkboxes"] input[type=checkbox]').each(function(){
+        $(this).parent().removeClass('parent-error');
+      });
+
+
+    if('I would like to request a download, deletion and/or correction of personal information (select all that apply).' == tellusVal) {
+      $('[id^="edit-download-correction-deletion"]').show();
+      $('#edit-download-correction-deletion input#edit-select-correction').prop('checked', false);
+      $('#edit-download-correction-deletion input#edit-select-correction').parent().show();  
+    } 
+    if('I need assistance with a download, deletion or correction request that I have already submitted.' == tellusVal) {
+      if ($('[id^="edit-earlier-submitted-assitance-options"]').length > 0) {
+        var block = document.querySelector('[id^="edit-earlier-submitted-assitance-options"]');
+        var parNode = document.querySelector('[id^="edit-tell-us-more-about-your-inquiry-i-need-assistance-with-a-download-deletion-or-correction-request-that-i-have-already-submitted"]');
+        parNode = parNode.parentNode;
+        parNode.insertBefore(block, parNode.lastChild); // added as last child
+        $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+        $('[id^="edit-earlier-submitted-assitance-options"] legend').remove();
+        $('.js-form-item-select-options-checkboxes-privacy-toll-free-number-1-800-333-3972').show();
+        $('.js-form-item-select-options-checkboxes-mobile-app').show();     
+        $('.js-form-item-select-options-checkboxes-verizon-privacy-dashboard').show();
+        $('.js-form-item-select-options-checkboxes-trademore-privacy-dashboard').hide();      
+      }        
+      $('[id^="edit-earlier-submitted-assitance-options"]').show();
+    }    
+  }
+}
+
+});
+
+
+</script>
+
 <style>
 .webform-submission-privacy-inquiries-updated-form .form-item.form-item-checkbox-mobile-phone-number, .webform-submission-privacy-inquiries-updated-form .form-item.form-item-mobile-phone-number, .webform-submission-privacy-inquiries-updated-form .form-item.form-item-checkbox-home-phone-number, .webform-submission-privacy-inquiries-updated-form .form-item.form-item-home-phone-number {
     vertical-align:top;
