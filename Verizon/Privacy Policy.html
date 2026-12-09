@@ -6107,14 +6107,14 @@ jQuery(document).ready(function() {
     pif_brandval = $('[name="brand"]').val();
     relnshipVal = '';
     tellusVal = '';
-    console.log('footer brand ==== value is '+pif_brandval);
+
     setTimeout(function() {
       change_privacy_inquiries_option();
     }, 100);
   });
   $('[name="relationship_to_verizon_[radios]"]').change(function(event) {
     relnshipVal = $('[name="relationship_to_verizon_[radios]"]:checked').val();
-    console.log('footer relationshipradio ==== value is '+relnshipVal);
+
     setTimeout(function() {
       change_privacy_inquiries_option();
     }, 100);
@@ -6129,6 +6129,7 @@ jQuery(document).ready(function() {
 
 
 function change_privacy_inquiries_option() {
+
   if (pif_brandval == 'Verizon' && relnshipVal == 'I am a meta muse user.') {
       $('[id^="edit-download-correction-deletion"]').hide();
       // Unchecking if any was checked, since this will be hideen now.
@@ -6169,7 +6170,68 @@ function change_privacy_inquiries_option() {
       }        
       $('[id^="edit-earlier-submitted-assitance-options"]').show();
     }    
-  }
+  } else if(pif_brandval != '' && pif_brandval != 'Verizon') {
+
+      if (pif_brandval != 'Trademore' && 'I need assistance with a download, deletion or correction request that I have already submitted.' == tellusVal) {
+
+      $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+      // Unchecking if any was checked, since this will be hideen now.
+      $('[id^="edit-earlier-submitted-assitance-options"] input[type=checkbox]').prop('checked', false);
+      $('input[name="select_options[other]"]').val('');
+      $('[id^=edit-select-options] div.webform-checkboxes-other-input').hide();
+      $('[id="assistance_with_already_submitted_checkboxes"]').remove();
+      $('[id^="edit-select-options-checkboxes"] input[type=checkbox]').each(function(){
+        $(this).parent().removeClass('parent-error');
+      });
+
+        if ($('[id^="edit-earlier-submitted-assitance-options"]').length > 0) {
+          var block = document.querySelector('[id^="edit-earlier-submitted-assitance-options"]');
+          var parNode = document.querySelector('[id^="edit-tell-us-more-about-your-inquiry-i-need-assistance-with-a-download-deletion-or-correction-request-that-i-have-already-submitted"]');
+          parNode = parNode.parentNode;
+          parNode.insertBefore(block, parNode.lastChild); // added as last child
+          $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+          $('[id^="edit-earlier-submitted-assitance-options"] legend').remove();
+          $('.js-form-item-select-options-checkboxes-privacy-toll-free-number-1-800-333-3972').show();
+          $('.js-form-item-select-options-checkboxes-mobile-app').show();     
+          $('.js-form-item-select-options-checkboxes-verizon-privacy-dashboard').show();
+          $('.js-form-item-select-options-checkboxes-trademore-privacy-dashboard').hide();      
+        }        
+        $('[id^="edit-earlier-submitted-assitance-options"]').show();
+      }
+      if ('I need assistance with a download or deletion request that I have already submitted.' == tellusVal) {
+
+      $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+      // Unchecking if any was checked, since this will be hideen now.
+      $('[id^="edit-earlier-submitted-assitance-options"] input[type=checkbox]').prop('checked', false);
+      $('input[name="select_options[other]"]').val('');
+      $('[id^=edit-select-options] div.webform-checkboxes-other-input').hide();
+      $('[id="assistance_with_already_submitted_checkboxes"]').remove();
+      $('[id^="edit-select-options-checkboxes"] input[type=checkbox]').each(function(){
+        $(this).parent().removeClass('parent-error');
+      });
+
+        if ($('[id^="edit-earlier-submitted-assitance-options"]').length > 0) {
+          var block = document.querySelector('[id^="edit-earlier-submitted-assitance-options"]');
+          var parNode = document.querySelector('[id^="edit-tell-us-more-about-your-inquiry-i-need-assistance-with-a-download-or-deletion-request-that-i-have-already-submitted"]');
+          parNode = parNode.parentNode;
+          parNode.insertBefore(block, parNode.lastChild); 
+          $('[id^="edit-earlier-submitted-assitance-options"]').hide();
+          $('[id^="edit-earlier-submitted-assitance-options"] legend').remove();
+          $('.js-form-item-select-options-checkboxes-privacy-toll-free-number-1-800-333-3972').hide();
+          $('.js-form-item-select-options-checkboxes-mobile-app').hide();
+          if(pif_brandval != 'Trademore') {
+            $('.js-form-item-select-options-checkboxes-verizon-privacy-dashboard').show();
+            $('.js-form-item-select-options-checkboxes-trademore-privacy-dashboard').hide();   
+          } else {
+            $('.js-form-item-select-options-checkboxes-verizon-privacy-dashboard').hide();
+            $('.js-form-item-select-options-checkboxes-trademore-privacy-dashboard').show();   
+          }
+
+        }        
+        $('[id^="edit-earlier-submitted-assitance-options"]').show();
+      }
+    }   
+
 }
 
 });
