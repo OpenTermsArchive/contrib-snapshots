@@ -64,7 +64,7 @@ uic_prov_pre("default","",subjectFolder);
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-700.woff2" as="font" type="font/woff2" crossorigin> 
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/lib/fonts/W3HomeSSans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lib/topnav/main.v1.0.158.css">
+<link rel="stylesheet" href="/lib/topnav/main.v1.0.159.css">
 <link rel="stylesheet" href="/lib/my-learning/main.v1.0.109.css">
 <link rel="stylesheet" href="/lib/pathfinder/main.v1.0.12.css">
 <link rel="stylesheet" href="/lib/w3css/w3css.v6.0.5.css">
@@ -149,7 +149,7 @@ function w3_getStyleValue(elmnt,style) {
 
 <script src="/lib/common-deps/main.v1.0.24.js"></script>
 <script src="/lib/user-session/main.v1.0.55.js"></script>
-<script src="/lib/topnav/main.v1.0.158.js"></script>
+<script src="/lib/topnav/main.v1.0.159.js"></script>
 <script src="/lib/my-learning/main.v1.0.109.js"></script>
 
 </head><body>
@@ -363,6 +363,38 @@ function w3_getStyleValue(elmnt,style) {
           <i>&times;</i>
         </div>
       </div>
+    </div>
+    <div id="tnb-theme-toggle-wrapper">
+      <button
+        type="button"
+        id="tnb-theme-toggle-btn"
+        data-tnb-action="toggleUserPreferredTheme"
+        aria-labelledby="tnb-theme-toggle-tip"
+      >
+        <svg
+          class="tnb-theme-toggle-icon"
+          viewBox="0 0 22 22"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle
+            cx="11"
+            cy="11"
+            r="11"
+            fill="#000"
+          />
+          <path
+            d="M11 2.6a8.4 8.4 0 0 0 0 16.8z"
+            fill="#fff"
+          />
+        </svg>
+      </button>
+      <span
+        id="tnb-theme-toggle-tip"
+        class="tnb-theme-toggle-tip"
+      >
+        Turn on dark mode
+      </span>
     </div>
     <div id="tnb-menu-toggle-wrapper">
       <a
@@ -2365,32 +2397,6 @@ function w3_getStyleValue(elmnt,style) {
             <div class="nav-heading-container w3-container">
               <div class="nav-heading-container-title">
                 <h2><b>All Our Services</b></h2>
-              </div>
-              <div
-                id="toggle-darkmode-wrapper"
-                style="float: right; text-align: center; padding: 20px 40px 0 0"
-              >
-                <label
-                  class="tnb-toggle-darkmode-switch w3-tooltip"
-                  data-tnb-action="toggleUserPreferredTheme"
-                >
-                  <span
-                    class="w3-text"
-                    id="tnb-darkmode-tooltip"
-                  >
-                    Dark mode
-                  </span>
-                  <input
-                    type="checkbox"
-                    id="darkToggle"
-                  />
-                  <span
-                    class="tnb-toggle-darkmode-slider fa"
-                    style="user-select: none"
-                  >
-                    <span style="position: absolute; left: -1px; top: -2px">&#xe80b;</span>
-                  </span>
-                </label>
               </div>
               <div
                 data-section="services"
@@ -5221,7 +5227,7 @@ of all content. While using W3Schools, you agree to have read and accepted our <
 
 
 </div>
-<!-- <script src="/lib/topnav/main.v1.0.158.js"></script> -->
+<!-- <script src="/lib/topnav/main.v1.0.159.js"></script> -->
 <script src="/lib/w3schools_footer.v1.0.2.js"></script>
 <script src="/lib/w3schools_features.js?update=20261201"></script>
 
