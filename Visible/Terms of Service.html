@@ -74,6 +74,13 @@
 
 
     
+    <link rel="stylesheet" href="/etc.clientlibs/value-aem/clientlibs/clientlib-vds.min.css" type="text/css">
+
+
+
+
+
+    
     <link rel="stylesheet" href="/etc.clientlibs/value-aem/clientlibs/clientlib-vvo-visible.min.css" type="text/css">
 
 
@@ -153,6 +160,21 @@
 
 
 
+
+    <meta name="auth-redirect-mode"/>
+    <meta name="auth-redirect-url"/>
+    
+    
+        
+    <script src="/apps/value-aem/clientlibs/clientlib-value-auth.min.js"></script>
+
+
+    
+
+
+
+
+
 <meta name="robots" content="Index, Follow"/>
 
 <meta property="og:title" content="Terms &amp; Conditions | Visible"/>
@@ -173,7 +195,23 @@
 
 <!-- Render the raw script tag for SEO schema -->
 
-
+<style>
+    html.webview-hide-header-footer .visibleHeader,
+    html.webview-hide-header-footer .visibleFooter,
+    html.webview-hide-header-footer .experiencefragment:has(.visibleHeader),
+    html.webview-hide-header-footer .experiencefragment:has(.visibleFooter) {
+        display: none !important;
+    }
+</style>
+<script>
+    window.hideWebviewHeaderFooter = function () {
+        var match = document.cookie.match(/(?:^|;\s*)hideWebviewHeaderFooter=([^;]*)/);
+        var hide = !!match && decodeURIComponent(match[1]).trim().toLowerCase() === 'true';
+        document.documentElement.classList.toggle('webview-hide-header-footer', hide);
+        return hide;
+    };
+    window.hideWebviewHeaderFooter();
+</script>
     
     
     
@@ -240,6 +278,7 @@
     <div class="visibleHeader whitelabelHeader aem-GridColumn aem-GridColumn--default--12">
   
     
+<link rel="stylesheet" href="/etc.clientlibs/value-aem/components/structure/visibleHeader-v2/clientlib-globalnav.min.css" type="text/css">
 <link rel="stylesheet" href="/etc.clientlibs/value-aem/components/structure/visibleHeader/clientlib-globalnav.min.css" type="text/css">
 
 
@@ -575,7 +614,7 @@
                     <li class="shop-submenu-item">
                         
                         
-                            <a aria-label="Upgrade program" data-gtm-cta="Upgrade program" href="https://www.visible.com/deals/upgrade-program-1" target="_self">Upgrade program</a>
+                            <a aria-label="Upgrade program" data-gtm-cta="Upgrade program" href="https://www.visible.com/deals/upgrade-program" target="_self">Upgrade program</a>
                         
                     </li>
                 
@@ -965,7 +1004,7 @@
                                             <li class="shop-submenu-item">
                                                 
                                                 
-                                                    <a aria-label="Upgrade program" data-gtm-cta="Upgrade program" href="https://www.visible.com/deals/upgrade-program-1" target="_self">Upgrade program</a>
+                                                    <a aria-label="Upgrade program" data-gtm-cta="Upgrade program" href="https://www.visible.com/deals/upgrade-program" target="_self">Upgrade program</a>
                                                 
                                             </li>
                                         
@@ -1288,6 +1327,7 @@
 
 
     
+<script src="/etc.clientlibs/value-aem/components/structure/visibleHeader-v2/clientlib-globalnav.min.js"></script>
 <script src="/etc.clientlibs/value-aem/components/structure/visibleHeader/clientlib-globalnav.min.js"></script>
 
 
@@ -2178,7 +2218,7 @@
             </div>
 
             <div class="sidebar-section awards">
-                <a href="https://www.visible.com/newsroom/the-fast-mode-awards-2025" target="_blank">
+                <a href="https://www.visible.com/newsroom/the-fast-mode-awards-2025" target="_blank" data-tealium-id="user_click" data-tealium-description="Click event of any link or button on the footer" data-tealium-location="Footer" data-tealium-link-value="awards logo" data-tealium-link-type="button">
                     <img src="/content/dam/value/visible/icons/Fast_Logo_Footer.png" alt="Awards Logo"/>
                 </a>
             </div>
@@ -2434,8 +2474,8 @@
     <div class="footer-end-wrapper">
         <div class="footer-end-container">
             <div class="footer-visible-logo">
-                <a href="/" aria-label="Visible by Verizon logo">
-                    <img height="39" src="/content/dam/value/visible/icons/visiblelogo.svg" loading="lazy" alt="Visible by Verizon logo" aria-hidden="true" role="presentation" data-tracking-name="tealium_event,visible_logo,link_location,footer,link_type,icon,page_name,plan"/>
+                <a href="/" aria-label="Visible by Verizon logo" data-tealium-id="user_click" data-tealium-description="Click event of any link or button on the footer" data-tealium-location="Footer" data-tealium-link-value="Visible logo" data-tealium-link-type="button">
+                    <img height="39" src="/content/dam/value/visible/icons/visiblelogo.svg" loading="lazy" alt="Visible by Verizon logo" aria-hidden="true" data-tracking-name="tealium_event,visible_logo,link_location,footer,link_type,icon,page_name,plan"/>
                 </a> <span class="footerTextSpan mb-24">© 2026 Visible. All rights reserved.</span>
             </div>
             <span class="footerTextSpan"></span>
@@ -2477,6 +2517,13 @@
 <script async src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/imageDynamicMedia.min.js"></script>
 <script async src="/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.min.js"></script>
 <script async src="/etc.clientlibs/value-aem/clientlibs/clientlib-base.min.js"></script>
+
+
+
+
+
+    
+    <script async src="/etc.clientlibs/value-aem/clientlibs/clientlib-vds.min.js"></script>
 
 
 
