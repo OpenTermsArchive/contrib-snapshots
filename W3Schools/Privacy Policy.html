@@ -64,7 +64,7 @@ uic_prov_pre("default","",subjectFolder);
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-700.woff2" as="font" type="font/woff2" crossorigin> 
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/lib/fonts/W3HomeSSans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lib/topnav/main.v1.0.161.css">
+<link rel="stylesheet" href="/lib/topnav/main.v1.0.162.css">
 <link rel="stylesheet" href="/lib/my-learning/main.v1.0.109.css">
 <link rel="stylesheet" href="/lib/pathfinder/main.v1.0.12.css">
 <link rel="stylesheet" href="/lib/w3css/w3css.v6.0.5.css">
@@ -149,7 +149,7 @@ function w3_getStyleValue(elmnt,style) {
 
 <script src="/lib/common-deps/main.v1.0.24.js"></script>
 <script src="/lib/user-session/main.v1.0.55.js"></script>
-<script src="/lib/topnav/main.v1.0.161.js"></script>
+<script src="/lib/topnav/main.v1.0.162.js"></script>
 <script src="/lib/my-learning/main.v1.0.109.js"></script>
 
 </head><body>
@@ -176,16 +176,17 @@ function w3_getStyleValue(elmnt,style) {
       ></i>
     </a>
     <nav class="tnb-desktop-nav w3-bar-item">
-      <a
+      <button
         data-tnb-action="openNavItem"
-        data-tnb-nav-id="tutorials"
-        class="tnb-nav-btn w3-bar-item w3-button barex bar-item-hover w3-padding-16 ga-top ga-top-tut-and-ref"
-        href="#"
-        id="navbtn_tutorials"
-        title="Tutorials and References"
-        role="button"
+        data-tnb-nav-id="all_tutorials"
+        class="tnb-nav-btn w3-bar-item w3-button barex bar-item-hover w3-padding-16 ga-top ga-top-all-tutorials"
+        type="button"
+        id="navbtn_all_tutorials"
+        title="Tutorials, Exercises and Certifications"
+        aria-expanded="false"
+        aria-controls="nav_all_tutorials"
       >
-        Tutorials
+        Menu
         <i
           class="fa fa-caret-down"
           style="font-size: 15px"
@@ -196,17 +197,17 @@ function w3_getStyleValue(elmnt,style) {
           style="display: none; font-size: 15px"
           aria-hidden="true"
         ></i>
-      </a>
+      </button>
       <a
         data-tnb-action="openNavItem"
-        data-tnb-nav-id="references"
-        class="tnb-nav-btn w3-bar-item w3-button barex bar-item-hover w3-padding-16 ga-top ga-top-ref"
+        data-tnb-nav-id="tutorials"
+        class="tnb-nav-btn w3-bar-item w3-button barex bar-item-hover w3-padding-16 ga-top ga-top-tut-and-ref"
         href="#"
-        id="navbtn_references"
-        title="References"
+        id="navbtn_tutorials"
+        title="Tutorials and References"
         role="button"
       >
-        References
+        Tutorials
         <i
           class="fa fa-caret-down"
           style="font-size: 15px"
@@ -436,7 +437,7 @@ function w3_getStyleValue(elmnt,style) {
         <span class="tnb-adventure-badge-new">NEW</span>
         <img
           class="tnb-adventure-badge-mascot"
-          src="/lib/topnav/adventure-app/images/mascot-lynx.png"
+          src="/lib/topnav/adventure-app/images/mascot_lynx.webp"
           width="64"
           height="82"
           alt=""
@@ -896,7 +897,7 @@ function w3_getStyleValue(elmnt,style) {
       >
         <img
           class="tnb-adventure-menu-mascot"
-          src="/lib/topnav/adventure-app/images/mascot-lynx.png"
+          src="/lib/topnav/adventure-app/images/mascot_lynx.webp"
           width="64"
           height="82"
           alt=""
@@ -1112,6 +1113,55 @@ function w3_getStyleValue(elmnt,style) {
   </nav>
   <div id="dropdown-nav-outer-wrapper">
     <div id="dropdown-nav-inner-wrapper">
+      <nav
+        id="nav_all_tutorials"
+        class="dropdown-nav w3-hide-small navex"
+        tabindex="-1"
+        aria-label="All topics"
+        data-tnb-action="closeNavItemBackdrop"
+        data-tnb-nav-id="all_tutorials"
+      >
+        <div class="allnav-wrap">
+          <div class="allnav-scroll">
+            <button
+              class="allnav-close-btn"
+              type="button"
+              data-tnb-action="closeNavItem"
+              data-tnb-nav-id="all_tutorials"
+              aria-label="Close navigation"
+            >
+              &times;
+            </button>
+            <div class="allnav-header">
+              <h2 id="allnav_tutorials_title" class="allnav-title">Tutorials and References</h2>
+              <div class="allnav-filter">
+                <input
+                  id="filter-all-tutorials-input"
+                  class="filter-input"
+                  data-tnb-on-input="filter"
+                  data-tnb-filter-nav="nav_all_tutorials"
+                  type="text"
+                  placeholder="Filter..."
+                  aria-label="Filter topics"
+                />
+                <button
+                  class="filter-clear-btn"
+                  type="button"
+                  data-tnb-action="clearFilter"
+                  data-tnb-filter-nav="nav_all_tutorials"
+                  aria-label="Clear filter"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+            <div
+              id="allnav_columns"
+              class="w3-content"
+            ></div>
+          </div>
+        </div>
+      </nav>
       <nav
         id="nav_tutorials"
         class="dropdown-nav w3-hide-small navex"
@@ -2499,7 +2549,7 @@ function w3_getStyleValue(elmnt,style) {
                         />
                         <img
                           class="services-adventure-mascot"
-                          src="/lib/topnav/adventure-app/images/mascot-lynx.png"
+                          src="/lib/topnav/adventure-app/images/mascot_lynx.webp"
                           width="230"
                           height="295"
                           alt=""
@@ -2972,6 +3022,7 @@ function w3_getStyleValue(elmnt,style) {
                         src="/lib/topnav/images/lynxlogo.svg"
                         alt="Lynx logo"
                         style="margin-left: 15px; width: 35px; position: absolute; top: 7px; right: 15px"
+                        loading="lazy"
                       />
                     </p>
                   </div>
@@ -5368,7 +5419,7 @@ of all content. While using W3Schools, you agree to have read and accepted our <
 
 
 </div>
-<!-- <script src="/lib/topnav/main.v1.0.161.js"></script> -->
+<!-- <script src="/lib/topnav/main.v1.0.162.js"></script> -->
 <script src="/lib/w3schools_footer.v1.0.2.js"></script>
 <script src="/lib/w3schools_features.js?update=20261201"></script>
 
