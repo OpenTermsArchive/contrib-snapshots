@@ -845,7 +845,7 @@
               <div class="tp-table-cell tp-soho-form-input-wrapper">
                 <input class="tp-soho-form-input" type="text" name="q" maxlength="100" placeholder="Search All" autocomplete="off">
                 <input type="hidden" name="t" value="">
-                                <div class="tp-soho-form-suggest" aria-live="polite" aria-expanded="false"></div>
+                                                <div class="tp-soho-form-suggest" aria-live="polite" aria-expanded="false"></div>
               </div>
               <div class="tp-table-cell">
                 <b role="button" tabindex="0" aria-label="close" class="tp-soho-form-close"></b>
@@ -872,7 +872,7 @@
           <div class="tp-container-inner">
             <input class="tp-m-soho-form-input" type="text" name="q" maxlength="100" placeholder="Search All" autocomplete="off">
             <input type="hidden" name="t" value="">
-                        <button type="submit" class="tp-m-soho-search-icon tp-m-soho-form-submit">Submit</button>
+                                    <button type="submit" class="tp-m-soho-search-icon tp-m-soho-form-submit">Submit</button>
             <div class="tp-m-soho-form-suggest"></div>
           </div>
         </div>
@@ -2203,6 +2203,45 @@
     })
   </script>
   </header>
+<style>
+.tp-soho-header .tp-soho-search-box .tp-soho-search-box-icon,
+.tp-soho-header .tp-m-soho-action .tp-m-soho-search-icon {
+  background-image: url('/assets/images/icon/search-black.png');
+}
+.tp-soho-header .tp-soho-header-box,
+.tp-soho-header .tp-soho-nav-box,
+.tp-soho-header .tp-soho-nav-li {
+  min-inline-size: 0;
+}
+.tp-soho-header .tp-soho-nav-li .tp-soho-firstmenu,
+.tp-soho-header .tp-soho-nav-li .tp-soho-firstmenu > span {
+  max-inline-size: 100%;
+}
+.tp-soho-header .tp-soho-nav-li .tp-soho-firstmenu > span {
+  overflow-wrap: anywhere;
+}
+.tp-soho-header .tp-soho-search-box {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 1.5em;
+}
+.tp-soho-header .tp-soho-search-box::before {
+  content: none;
+}
+.tp-soho-header .tp-soho-search-box > .tp-soho-search-box-icon-store {
+  margin: 0;
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .tp-soho-header .tp-soho-nav-box {
+    margin-inline: 2.5em 1em;
+  }
+  .tp-soho-header .tp-soho-search-box {
+    column-gap: .75em;
+  }
+}
+</style>
     <div id="article">
       <div class="article-container">
         <div class="article-box">
