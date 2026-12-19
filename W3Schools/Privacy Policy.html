@@ -64,7 +64,7 @@ uic_prov_pre("default","",subjectFolder);
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-700.woff2" as="font" type="font/woff2" crossorigin> 
 <link rel="preload" href="/lib/fonts/source-sans-pro-v14-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/lib/fonts/W3HomeSSans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lib/topnav/main.v1.0.162.css">
+<link rel="stylesheet" href="/lib/topnav/main.v1.0.163.css">
 <link rel="stylesheet" href="/lib/my-learning/main.v1.0.109.css">
 <link rel="stylesheet" href="/lib/pathfinder/main.v1.0.12.css">
 <link rel="stylesheet" href="/lib/w3css/w3css.v6.0.8.css">
@@ -149,7 +149,7 @@ function w3_getStyleValue(elmnt,style) {
 
 <script src="/lib/common-deps/main.v1.0.24.js"></script>
 <script src="/lib/user-session/main.v1.0.55.js"></script>
-<script src="/lib/topnav/main.v1.0.162.js"></script>
+<script src="/lib/topnav/main.v1.0.163.js"></script>
 <script src="/lib/my-learning/main.v1.0.109.js"></script>
 
 </head><body>
@@ -1122,7 +1122,41 @@ function w3_getStyleValue(elmnt,style) {
         data-tnb-nav-id="all_tutorials"
       >
         <div class="allnav-wrap">
-          <div class="allnav-scroll">
+          <div class="allnav-header">
+            <h2 class="allnav-title">Explore W3Schools</h2>
+            <div class="allnav-filter">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M16 16l5 5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" />
+              </svg>
+              <input
+                id="filter-all-tutorials-input"
+                class="filter-input"
+                data-tnb-on-input="filter"
+                data-tnb-filter-nav="nav_all_tutorials"
+                type="text"
+                placeholder="Find a topic"
+                aria-label="Find a topic"
+              />
+              <button
+                class="filter-clear-btn"
+                type="button"
+                data-tnb-action="clearFilter"
+                data-tnb-filter-nav="nav_all_tutorials"
+                aria-label="Clear filter"
+              >
+                &times;
+              </button>
+            </div>
             <button
               class="allnav-close-btn"
               type="button"
@@ -1132,29 +1166,8 @@ function w3_getStyleValue(elmnt,style) {
             >
               &times;
             </button>
-            <div class="allnav-header">
-              <h2 id="allnav_tutorials_title" class="allnav-title">Tutorials and References</h2>
-              <div class="allnav-filter">
-                <input
-                  id="filter-all-tutorials-input"
-                  class="filter-input"
-                  data-tnb-on-input="filter"
-                  data-tnb-filter-nav="nav_all_tutorials"
-                  type="text"
-                  placeholder="Filter..."
-                  aria-label="Filter topics"
-                />
-                <button
-                  class="filter-clear-btn"
-                  type="button"
-                  data-tnb-action="clearFilter"
-                  data-tnb-filter-nav="nav_all_tutorials"
-                  aria-label="Clear filter"
-                >
-                  &times;
-                </button>
-              </div>
-            </div>
+          </div>
+          <div class="allnav-scroll">
             <div
               id="allnav_columns"
               class="w3-content"
@@ -5419,7 +5432,7 @@ of all content. While using W3Schools, you agree to have read and accepted our <
 
 
 </div>
-<!-- <script src="/lib/topnav/main.v1.0.162.js"></script> -->
+<!-- <script src="/lib/topnav/main.v1.0.163.js"></script> -->
 <script src="/lib/w3schools_footer.v1.0.2.js"></script>
 <script src="/lib/w3schools_features.js?update=20261201"></script>
 
