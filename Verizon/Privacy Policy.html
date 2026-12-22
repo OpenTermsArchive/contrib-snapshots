@@ -6051,8 +6051,8 @@ jQuery('head').append('<style>.node--type-article-landing-page .div_share_addln_
       else if (location.href.indexOf('scrollto=index-8') != -1) {
         jQuery("html, body").animate({scrollTop: jQuery('#acc-item-55 .paragraph--type--sbs.sbs--accordion-item.sbs.index-8').offset().top-100}, 1200);
       }
-      else {
-        jQuery("html, body").animate({scrollTop: jQuery('#acc-item-55-label').offset().top-100}, 1200);
+      else { console.log('removed based on the req via slack');
+        // jQuery("html, body").animate({scrollTop: jQuery('#acc-item-55-label').offset().top-100}, 1200);
       }
     }
 
